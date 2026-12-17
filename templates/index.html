@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Notes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span>Quick Notes</span>
+            </a>
+            <span class="topbar-note">YOUR IDEAS, ALL IN ONE PLACE</span>
+        </header>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow"><span aria-hidden="true"></span> YOUR PERSONAL SPACE</p>
+                <h1>Quick <span>Notes</span></h1>
+                <p class="intro">Catch your ideas while they’re fresh. A simple, lovely place to keep every thought close.</p>
+                <p class="hero-caption">WRITE IT DOWN. COME BACK TO IT.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="art-sun"></div>
+                <div class="art-note art-note-back">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="art-note art-note-front">
+                    <span class="art-star">✳</span>
+                    <span class="art-line art-line-short"></span>
+                    <span class="art-line"></span>
+                    <span class="art-line art-line-medium"></span>
+                    <span class="art-scribble">little ideas<br>become big things</span>
+                </div>
+                <div class="art-sparkle">✦</div>
+            </div>
+        </section>
+
+        <section class="composer" aria-label="Create a note">
+            <label for="noteInput">What’s on your mind?</label>
+            <textarea id="noteInput" rows="4" placeholder="Type a thought, a reminder, or that brilliant idea..."></textarea>
+            <div class="composer-footer">
+                <span id="message" role="status" aria-live="polite">Your notes stay saved on this device.</span>
+                <button id="saveButton" type="button">Save this note <span aria-hidden="true">↗</span></button>
+            </div>
+        </section>
+
+        <section class="notes-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">A THOUGHTFUL LITTLE COLLECTION</p>
+                    <h2>Your notes <span id="noteCount">0</span></h2>
+                </div>
+                <span class="sort-label">Newest first <span aria-hidden="true">↓</span></span>
+            </div>
+            <div id="notesList" class="notes-grid">
+                <div class="empty-state">Loading your notes...</div>
+            </div>
+        </section>
+        <footer>Made for your thoughts <span>✦</span></footer>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
